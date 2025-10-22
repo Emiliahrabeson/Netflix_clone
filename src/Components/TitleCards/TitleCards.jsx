@@ -4,11 +4,12 @@ import { Link } from "react-router-dom";
 
 const TitleCards = ({title,category}) => {
     const cardsRef = useRef();
-
-    const cards = category || [];
+    
+    const cards = category || [];   //pour changer le tableau 
 
     console.log('Cards:',cards);
 
+    //scroll
     const handleWheel = (e) => {
         e.preventDefault();
         cardsRef.current.scrollLeft += e.deltaY;
@@ -24,6 +25,7 @@ const TitleCards = ({title,category}) => {
             <div className="list_popular" ref={cardsRef}>
                 {cards.map((card,index) => {
                     return (
+                        //div 
                         <Link to={`/player/${card.id}`} className="card" key={index}>
                             <img src={card.pic} alt="" />
                         </Link>

@@ -5,6 +5,7 @@ import logo from "../../assets/logo.png";
 import profile_icon from "../../assets/profile_icon.png";
 import search_icon from "../../assets/search_icon.png";
 import "./Navbar.css";
+// import { logout } from "../../firebase";
 
 const Navbar = () => {
   const navref = useRef();
@@ -39,7 +40,7 @@ const Navbar = () => {
           <img src={profile_icon} alt="" className="profile_ic" />
           <img src={caret_icon} alt="" className="caret_ic" />
           <div className="dropdown">
-            <p>Sign out of Netflix</p>
+            <p> Sign out of Netflix</p>
           </div>
         </div>
       </div>
@@ -48,3 +49,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+

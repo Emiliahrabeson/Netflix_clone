@@ -1,3 +1,5 @@
+//tsy mandeh,,,movie_id introuvable
+
 import React, { useEffect, useState } from "react";
 import './Player.css'
 import back_buttom from '../../assets/back-button.png'

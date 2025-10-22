@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import './login.css'
 import logo from '../../assets/logo.png'
+// import {login, signup} from '../../firebase'
 
 const Login = () => {
 
@@ -12,12 +13,12 @@ const Login = () => {
             <div className="login_cadre">
                 <h1>{signState}</h1>
                 <form>
-                    {signState==="Sign Up"? <input type="text" placeholder="Your name"/>:<></>}
+                    {signState==="Sign Up"}
                    
                     <input type="email"  placeholder="Your email" />
                     <input type="password" placeholder="Password" />
-                    <button>{signState}</button>
-                    <div className="form-help">
+                    <button type='submit' >{signState}</button>
+                    <div className="form-help"> 
                         <div className="remember">
                             <input type="checkbox"/>
                             <label htmlFor="">Remember me</label>
