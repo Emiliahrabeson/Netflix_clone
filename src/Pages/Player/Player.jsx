@@ -1,53 +1,61 @@
-//tsy mandeh,,,movie_id introuvable
-
 import React, { useEffect, useState } from "react";
-import './Player.css'
-import back_buttom from '../../assets/back-button.png'
 import { useNavigate, useParams } from "react-router-dom";
+import back_buttom from "../../assets/back-button.png";
+
+import "./Player.css";
 
 const Player = () => {
-    const {id} = useParams();  
-    const nav = useNavigate()
-    
-    const [apiData,setApiData] = useState({
-        name:"",
-        id:"",
-        key:"",
-        type:"",
-        published_at:""
-    })
+  const [movie, setMovie] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const { id } = useParams();
+  const nav = useNavigate();
 
-    const url = `https://api.themoviedb.org/3/movie/${id}/videos?language=en-US`;
-    const options = {
-        method: 'GET',
-        headers: {
-            accept: 'application/json',
-            Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkZDljNjZmMjg4MmM5YzE0YTRmZDNmMDMxZmMxNzRmZCIsIm5iZiI6MTc1NzUyNzg4MS41MzYsInN1YiI6IjY4YzFiZjQ5OThjMTdlYTg2ZDA2YWVkYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.r2hdC45xQ9lvLp-MTQot-cUbx5p9M9gX0JgutG4E4NU'
+  useEffect(() => {
+    fetch(`/api/watch/${id}`)
+      .then((res) => res.json())
+      .then((data) => {
+        const vraiMovie =
+          Array.isArray(data) && data.length > 0 ? data[0] : data;
+        if (vraiMovie) {
+          setMovie(vraiMovie);
         }
-    };
-    
-    useEffect(() => {
-        fetch(url, options)
-        .then(res => res.json())
-        .then(res => setApiData(res.results[0]))
-        .catch(err => console.error(err));
-    }, [])
-    
 
-    return (
-        <div className="player">
-            <img src={back_buttom} alt="back" onClick={() => nav(-1)} />
-            <iframe width='90%' height='90%' src={`https://www.youtube.com/embed/${apiData.key}`} title="trailer" allowFullScreen></iframe>
-            <div className="player_info">
-                <p>{apiData.published_at}</p>
-                <p>{apiData.name}</p>
-                <p>{apiData.type}</p>
-                <p>{apiData.id}</p>
-            </div>
-        
-        </div>
-    )
-}
+        console.log("movie reçu :", data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.log("erreur :", err);
+        setLoading(false);
+      });
+  }, [id]);
+
+  if (loading) {
+    return <div className="player">Loading...</div>;
+  }
+  if (!movie) {
+    return <div className="player">Film non trouvé</div>;
+  }
+
+  return (
+    <div className="player">
+      <img
+        src={back_buttom}
+        alt="back"
+        className="retour"
+        onClick={() => nav(-1)}
+      />
+
+      <video
+        controls
+        autoPlay
+        preload="metadata"
+        src={`http://localhost:3000${movie.video_url}`}
+        style={{ width: "100%", maxWidth: "800px" }}
+      >
+        Your browse can't play this movie
+      </video>
+    </div>
+  );
+};
 
 export default Player;
-

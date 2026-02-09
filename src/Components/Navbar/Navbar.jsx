@@ -5,7 +5,6 @@ import logo from "../../assets/logo.png";
 import profile_icon from "../../assets/profile_icon.png";
 import search_icon from "../../assets/search_icon.png";
 import "./Navbar.css";
-// import { logout } from "../../firebase";
 
 const Navbar = () => {
   const navref = useRef();
@@ -24,11 +23,19 @@ const Navbar = () => {
       <div className="navbar-left">
         <img src={logo} alt="ohh" />
         <ul>
-          <li>Home</li>
-          <li>TV Shows</li>
+          <li>
+            <a href="#home">Home</a>
+          </li>
+          <li>
+            <a href="#tv">TV Shows</a>
+          </li>
           <li>Movies</li>
-          <li>New & Popular</li>
-          <li>My list</li>
+          <li>
+            <a href="#popular"> New & Popular</a>
+          </li>
+          <li>
+            <a href="#popular"> My list</a>
+          </li>
           <li>Browse By Languages</li>
         </ul>
       </div>
@@ -49,4 +56,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

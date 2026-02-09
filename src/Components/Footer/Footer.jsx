@@ -7,7 +7,7 @@ import youtube from "./youtube.png";
 
 const Footer = () => {
   return (
-    <div className="footer">
+    <div className="footer" id="tv">
       <div className="icones">
         <img src={facebook} alt="" />
         <img src={instagram} alt="" />
