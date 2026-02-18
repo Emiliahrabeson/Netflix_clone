@@ -1,6 +1,3 @@
-import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-
 import "./Homes.css";
 import Navbar from "../../Components/Navbar/Navbar";
 import Footer from "../../Components/Footer/Footer";
@@ -13,27 +10,6 @@ import TitleCards from "../../Components/TitleCards/TitleCards";
 import Details from "../../Pages/Details/Details.jsx";
 
 const Home = () => {
-  const navigate = useNavigate();
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      navigate("/login");
-      return;
-    }
-
-    fetch("/api/auth/profile", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }).then((res) => {
-      if (res.status === 401) {
-        localStorage.removeItem("token");
-        navigate("/login");
-      }
-    });
-  }, []);
-
   return (
     <div className="home">
       <Navbar />

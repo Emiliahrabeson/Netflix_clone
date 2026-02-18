@@ -36,10 +36,12 @@ const Login = () => {
         return;
       }
 
-      // sauvegarde du token
-      localStorage.setItem("token", data.token);
-
-      nav("/");
+      if (signState === "Sign In") {
+        localStorage.setItem("token", data.token);
+        nav("/");
+      } else {
+        setSignState("Sign In");
+      }
     } catch (err) {
       setError("Erreur serveur");
     }
